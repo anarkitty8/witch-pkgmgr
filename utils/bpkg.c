@@ -1,0 +1,35 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "witch.h"
+
+extern int bpkg(pkg *package){
+    char work_dir[256];
+    char src_dir[512];
+    char pkg_dir[512];
+
+    snprintf(work_dir, sizeof(work_dir), "%s/%s", WORK, package->name);
+    snprintf(src_dir, sizeof(src_dir), "%s/src", work_dir);
+    // /tmp/fetch/hello/pkg
+    snprintf(pkg_dir, sizeof(pkg_dir), "%s/pkg", work_dir);
+
+    char *clean[] = {"rm", "-rf", work_dir, NULL};
+    char *make_dir[] = {"mkdir", "-p", src_dir, pkg_dir, NULL};
+    if(run(NULL, clean) != 0 || run(NULL, make_dir) != 0) return -1;
+
+    if(fpkg(package->source, src_dir) != 0) return -1;
+
+    char *tarball = strrchr(package->source, '/') + 1;
+    char *extract[] = {"tar", "-xvf", tarball, NULL};
+    if(run(src_dir, extract) != 0) return -1;
+
+    char command[512];
+    snprintf(command, sizeof(command), "set -e; . %s/%s/Pkgfile; build", PORTS, package->name);
+    setenv("SRC", src_dir, 1);
+    setenv("PKG", pkg_dir, 1);
+    char *script[] = {"sh", "-c", command, NULL};
+
+    return run(src_dir, script);
+
+}
