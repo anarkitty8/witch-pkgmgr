@@ -1,8 +1,14 @@
+# Overview
+This is being tested on a pre-made distro (arch specifically) and therefore assumes that some packages (gettext, ninja, meson etc) are installed by default or are otherwise already installed. If you have somehow made a distro without it, or are not on linux, good luck. This package manager has NOT been tested with musl libc
+
 # What we have
 * Installing
 * Dependency resolution
 * Removing
 * get author of package
+
+# ISSUES
+Apps made using ninja and meson do NOT properly appear in the manifest, and therefore cannot be removed using the command. This includes flatpak(not ready yet) and pkgconf
 
 # How to Install
 1) Clone and go into directory

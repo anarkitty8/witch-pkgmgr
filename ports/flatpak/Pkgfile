@@ -1,9 +1,14 @@
 name=flatpak
 version=1.18.6
 source=https://github.com/flatpak/flatpak/archive/refs/tags/1.18.6.tar.gz
+depends=pkgconf,bison,fuse
 
 build() {
 	cd $name-$version
-	./configure --prefix=/usr
-	make DESTDIR=$PKG install
+	mkdir build
+	cd build
+	meson setup --prefix=/usr --buildtype=release -D system_bubblewrap=bwrap \
+	-D system_dbus_proxy=xdg-dbus-proxy -D gtkdoc=disabled -D tests=false ..
+	ninja
+	ninja install
 }
