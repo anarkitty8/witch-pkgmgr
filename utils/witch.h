@@ -8,7 +8,9 @@ typedef struct {
     char depends[512];
 } pkg;
 
+extern int depends_size; /* declared in witch.c */
 
+// Functions
 extern int run(char *dir, char *argv[]);
 extern int fpkg(char *url, char *dir);
 extern int bpkg(pkg *package);

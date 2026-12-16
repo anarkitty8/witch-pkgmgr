@@ -41,6 +41,6 @@ extern int lpkg(char *name, pkg *package){
     read_line(pipe, package->depends, sizeof(package->depends));
     pclose(pipe);
 
-    printf("Package Deps: %s\n", package->depends);
+    //printf("Package Deps: %s\n", package->depends);
     return package->name[0] == '\0' ? -1 : 0;
 }

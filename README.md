@@ -1,6 +1,6 @@
 # What we have
 * Installing
-* Dependency resolution ONLY if package has a single dependency
+* Dependency resolution
 * Removing
 * get author of package
 
@@ -12,9 +12,11 @@
 
 # Important
 USE AT YOUR OWN RISK!!! 
-This is not thoroughly tested, and though it works with hello, nano, and ncurses.
-If you already have ncurses installed, it can cause issues down the line if you have important applications running an older version of ncurses. Tested and working (though not technically recommended) on opensuse tumbleweed
+This WILL overwrite apps already installed by your package manager and will NOT notify them. Be very careful.
 # Also Important
 The main portion was copied from tony btw's tutorial, though with a few small changes that were necessary in my testing on Ubuntu.
 However, the author command and dependency resolution were my own additions.
-Thank you tony for bringing me to the top of the dunning krueger curve.
+Thank you tony for bringing me to the top of the dunning krueger curve, as well assisting me.
+
+* Flatpak will NOT work as most of the dependencies are not written (aside from pkgconf), however it can still be installed if all of the deps. are installed through the system's default package manager
+* There are no apps that have multiple dependencies required, though you can add hello to the Pkgfile if you wish to test it.
