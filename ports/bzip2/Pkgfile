@@ -5,7 +5,7 @@ source=https://sourceware.org/pub/$name/$name-$version.tar.gz
 
 build(){
 	cd $name-$version
-	patch -Np1 -i /usr/ports/bzip2/bzip2_destdir.patch
+	patch bzip2_destdir.patch
 	make
 	make DESTDIR=$PKG PREFIX=/usr install
 }
