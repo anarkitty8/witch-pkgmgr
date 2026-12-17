@@ -4,6 +4,14 @@
 
 #include "witch.h"
 
+//from stackoverflow (:
+char *last_n(const char *str, size_t n){
+
+    size_t length = strlen(str);
+    return (char *)(length < n ? str : str + length - n);
+
+}
+
 extern int bpkg(pkg *package){
     char work_dir[256];
     char src_dir[512];
@@ -20,9 +28,15 @@ extern int bpkg(pkg *package){
 
     if(fpkg(package->source, src_dir) != 0) return -1;
 
+
     char *tarball = strrchr(package->source, '/') + 1;
-    char *extract[] = {"tar", "-xvf", tarball, NULL};
-    if(run(src_dir, extract) != 0) return -1;
+    if(strcmp(last_n(tarball, 6), "tar.gz") == 0 ||strcmp(last_n(tarball, 6), "tar.xz") == 0){
+        char *extract[] = {"tar", "-xvf", tarball, NULL};
+        if(run(src_dir, extract) != 0) return -1;
+    } else if (strcmp(last_n(tarball, 3), "zip") == 0){
+        char *extract[] = {"unzip", tarball, NULL};
+        if(run(src_dir, extract) != 0) return -1;
+    }
 
     char command[512];
     snprintf(command, sizeof(command), "set -e; . %s/%s/Pkgfile; build", PORTS, package->name);

@@ -111,8 +111,6 @@ int build_loop(char *name, pkg package)
     return 0;
 }
 
-
-
 int main(int argc, char **argv)
 {
     pkg package;
@@ -132,7 +130,9 @@ int main(int argc, char **argv)
         fprintf(stderr, "%s: no such package\n", package.name);
         return 1;
     }
+
     build_loop(package.name, package);
+
 
     return 0;
 }

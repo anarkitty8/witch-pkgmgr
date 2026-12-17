@@ -61,7 +61,7 @@ extern int inst_file(pkg *package)
     // /var/lib/fetch/NAME
     snprintf(manifest_path, sizeof(manifest_path), "%s/%s", DB, package->name);
     mkdir(DB, 0755);
-    FILE *manifest = fopen(manifest_path, "w");
+    FILE *manifest = fopen(manifest_path, "a");
 
     if (manifest == NULL){
         perror(manifest_path);

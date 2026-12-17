@@ -7,6 +7,10 @@ This is being tested on a pre-made distro (arch specifically) and therefore assu
 * Removing
 * get author of package
 
+# Issues
+* Does not remove symlinks or anything added after build
+* If a dependency build fails, it will still attempt to install the original package. Assuming the makefile is set up properly, however, nothing will end up breaking... theoretically
+
 # How to Install
 1) Clone and go into directory
 2) gcc -o witch witch.c utils/*.c
@@ -25,9 +29,10 @@ Thank you tony for bringing me to the top of the dunning krueger curve, as well 
 * Flatpak will NOT work as most of the dependencies are not written (aside from pkgconf, fuse, bison, ostree), however it can still be installed if all of the deps. are installed through the system's default package manager
 
 # Base dependencies for the Package Manager
-* Meson, Ninja (for now): for building certain packages
+* Meson: for building certain packages
 * glib2-devel (at least for arch): for building ostree
 * curl: for downloading packages
 * gcc: for building the PM and apps
-* make
-* CMAKE (not required as of yet, but will be one day, i will try and add it eventually)
+* make: (for building packages)
+* gobject-introspection (for json-glib, because i can't figure out why they still package it with a module that was removed in the most recent python version)
+* unzip (for ninja)
