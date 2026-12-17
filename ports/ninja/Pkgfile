@@ -1,11 +1,8 @@
 name=ninja
 author=jhasse
 version=1.13.2
-source=https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-linux.zip
+source=https://github.com/ninja-build/ninja/releases/download/v$version/ninja-linux.zip
 
 build(){
-	cd $name-$version
-	mv ninja /usr/bin
-	chmod 755 /usr/bin/ninja
-	echo "/usr/bin/ninja" >> /var/lib/witch/$name
+	install -Dm755 ninja $PKG/usr/bin/ninja
 }

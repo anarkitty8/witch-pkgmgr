@@ -2,12 +2,12 @@ name=nano
 author=gnu
 version=9.3
 release=1
-source=https://ftp.gnu.org/gnu/nano/nano-9.3.tar.gz
+source=https://ftp.gnu.org/gnu/$name/$name-$version.tar.gz
 depends=ncurses
 
 build() {
 	cd $name-$version
 	./configure --prefix=/usr
 	make DESTDIR=$PKG install
-	rm -r $PKG/usr/share/info $PKG/usr/share/locale
+	rm -rf $PKG/usr/share/info $PKG/usr/share/locale
 }

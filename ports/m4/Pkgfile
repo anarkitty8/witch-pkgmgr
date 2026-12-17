@@ -2,11 +2,10 @@ name=m4
 author=gnu
 version=1.4.21
 release=1
-source=https://ftp.gnu.org/gnu/m4/m4-1.4.21.tar.gz
+source=https://ftp.gnu.org/gnu/$name/$name-$version.tar.gz
 
 build() {
 	cd $name-$version
 	./configure --prefix=/usr
 	make DESTDIR=$PKG install
 }
-

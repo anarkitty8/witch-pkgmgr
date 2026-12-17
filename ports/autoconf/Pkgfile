@@ -1,11 +1,12 @@
 name=autoconf
 author=gnu
 version=2.73
-source=https://mirror.us-midwest-1.nexcess.net/gnu/autoconf/autoconf-2.73.tar.gz
+source=https://ftp.gnu.org/gnu/$name/$name-$version.tar.gz
+depends=m4
 
 build(){
 	cd $name-$version
 	./configure --prefix=/usr
 	make
-	make install
+	make DESTDIR=$PKG install
 }
