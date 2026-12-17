@@ -121,13 +121,13 @@ int main(int argc, char **argv)
         if (argc == 3 && strcmp(argv[1], "remove") == 0){
             return rm_pkg(argv[2]) == 0 ? 0 : 1;
         }
-        fprintf(stderr, "usage: fetch install|remove|author <package> \n");
+        fprintf(stderr, "usage: witch install|remove|author <package> \n");
         return 1;
     }
 
 
     if(lpkg(argv[2], &package) < 0){
-        fprintf(stderr, "%s: no such package\n", package.name);
+        fprintf(stderr, "%s: no such package\n", argv[2]);
         return 1;
     }
 
