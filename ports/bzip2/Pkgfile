@@ -5,6 +5,7 @@ source=https://sourceware.org/pub/$name/$name-$version.tar.gz
 
 build(){
 	cd $name-$version
+	curl -fL -# -O https://raw.githubusercontent.com/anarkitty8/witch-pkgmgr/refs/heads/main/patches/bzip2/bzip2_destdir.patch
 	patch bzip2_destdir.patch
 	make
 	make DESTDIR=$PKG PREFIX=/usr install
