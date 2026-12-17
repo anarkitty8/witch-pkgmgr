@@ -1,0 +1,11 @@
+name=autoconf
+author=gnu
+version=2.73
+source=https://mirror.us-midwest-1.nexcess.net/gnu/autoconf/autoconf-2.73.tar.gz
+
+build(){
+	cd $name-$version
+	./configure --prefix=/usr
+	make
+	make install
+}

@@ -1,0 +1,12 @@
+name=ostree
+author=ostreedev
+version=2026.7
+source=https://github.com/ostreedev/ostree/releases/download/v2026.7/libostree-2026.7.tar.xz
+depends=autoconf,fuse
+
+build(){
+	cd libostree-$version
+	./configure --prefix=/usr --sysconfdir=/etc --disable-static --with-curl --with-soup=no
+	make
+	make DESTDIR=$PKG install
+}

@@ -6,6 +6,6 @@ build() {
 	cd $name-$version
 	meson setup build --prefix=/usr -Dwith-system-libdir=/lib:/usr/lib -Dwith-system-includedir=/usr/include
 	meson compile -C build
-	meson install -C build
+	DESTDIR=$PKG meson install -C build
 	ln -sf pkgconf /usr/bin/pkg-config
 }

@@ -5,12 +5,11 @@ source=https://github.com/libfuse/libfuse/archive/refs/tags/fuse-3.18.3.tar.gz
 
 build() {
 	cd $name-$version
-	sedd -i '/^udev/,$ s/^/#/' util/meson.build
+	sed -i '/^udev/,$ s/^/#/' util/meson.build
 	mkdir build
 	cd build
 	meson setup --prefix=/usr --buildtype=release ..
 	ninja
-	ninja install
+	DESTDIR=$PKG ninja install
 	chmod u+s /usr/bin/fusermount3
 }
-

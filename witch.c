@@ -132,7 +132,7 @@ int main(int argc, char **argv)
         fprintf(stderr, "%s: no such package\n", package.name);
         return 1;
     }
-    build_loop(argv[2], package);
+    build_loop(package.name, package);
 
     return 0;
 }
