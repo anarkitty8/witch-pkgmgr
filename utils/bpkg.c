@@ -36,6 +36,9 @@ extern int bpkg(pkg *package){
     } else if (strcmp(last_n(tarball, 3), "zip") == 0){
         char *extract[] = {"unzip", tarball, NULL};
         if(run(src_dir, extract) != 0) return -1;
+    } else{
+        fprintf(stderr, "Unsupported Compression type\n");
+        return -1;
     }
 
     char command[512];

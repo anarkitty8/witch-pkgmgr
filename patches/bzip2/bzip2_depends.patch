@@ -1,5 +1,5 @@
---- a/Makefile	2026-12-17 12:22:36.033027553 -0500
-+++ b/Makefile	2026-12-17 12:37:30.699485390 -0500
+--- Makefile	2026-12-17 12:22:36.033027553 -0500
++++ MAKEFILE_new	2026-12-17 12:37:30.699485390 -0500
 @@ -70,43 +70,43 @@
  	@cat words3
  
@@ -61,14 +61,14 @@
 +	cp -f libbz2.a ${DESTDIR}$(PREFIX)/lib
 +	chmod a+r ${DESTDIR}$(PREFIX)/lib/libbz2.a
 +	cp -f bzgrep ${DESTDIR}$(PREFIX)/bin/bzgrep
-+	ln -s -f bzgrep ${DESTDIR}$(PREFIX)/bin/bzegrep
-+	ln -s -f bzgrep ${DESTDIR}$(PREFIX)/bin/bzfgrep
++	ln -s -f ${DESTDIR}$(PREFIX)/bin/bzgrep ${DESTDIR}$(PREFIX)/bin/bzegrep
++	ln -s -f ${DESTDIR}$(PREFIX)/bin/bzgrep ${DESTDIR}$(PREFIX)/bin/bzfgrep
 +	chmod a+x ${DESTDIR}$(PREFIX)/bin/bzgrep
 +	cp -f bzmore ${DESTDIR}$(PREFIX)/bin/bzmore
-+	ln -s -f bzmore ${DESTDIR}$(PREFIX)/bin/bzless
++	ln -s -f ${DESTDIR}$(PREFIX)/bin/bzmore ${DESTDIR}$(PREFIX)/bin/bzless
 +	chmod a+x ${DESTDIR}$(PREFIX)/bin/bzmore
 +	cp -f bzdiff ${DESTDIR}$(PREFIX)/bin/bzdiff
-+	ln -s -f bzdiff ${DESTDIR}$(PREFIX)/bin/bzcmp
++	ln -s -f ${DESTDIR}$(PREFIX)/bin/bzdiff ${DESTDIR}$(PREFIX)/bin/bzcmp
 +	chmod a+x ${DESTDIR}$(PREFIX)/bin/bzdiff
 +	cp -f bzgrep.1 bzmore.1 bzdiff.1 ${DESTDIR}$(PREFIX)/man/man1
 +	chmod a+r ${DESTDIR}$(PREFIX)/man/man1/bzgrep.1
