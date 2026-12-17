@@ -35,4 +35,3 @@ Thank you tony for bringing me to the top of the dunning krueger curve, as well 
 * gcc: for building the PM and apps
 * make: (for building packages)
 * gobject-introspection (for json-glib, because i can't figure out why they still package it with a module that was removed in the most recent python version)
-* unzip (for ninja)
