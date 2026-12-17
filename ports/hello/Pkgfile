@@ -2,12 +2,12 @@ name=hello
 author=gnu
 version=2.12.3
 release=1
-source=https://ftpmirror.gnu.org/gnu/hello/hello-2.12.3.tar.gz
+source=https://ftp.gnu.org/gnu/$name/$name-$version.tar.gz
 
 build() {
-	cd $name-$version	
+	cd $name-$version
 	./configure --prefix=/usr
 	make
 	make DESTDIR=$PKG install
-	rm -r $PKG/usr/share/info $PKG/usr/share/locale
+	rm -rf $PKG/usr/share/info $PKG/usr/share/locale
 }

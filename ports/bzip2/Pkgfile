@@ -1,12 +1,11 @@
 name=bzip2
-author=unknown
+author=sourceware
 version=1.0.8
-source=https://sourceware.org/pub/bzip2/bzip2-latest.tar.gz
+source=https://sourceware.org/pub/$name/$name-$version.tar.gz
 
 build(){
 	cd $name-$version
-	curl -fL -# -O https://raw.githubusercontent.com/anarkitty8/witch-pkgmgr/refs/heads/main/patches/bzip2/bzip2_destdir.patch
-	patch -Np1 -i bzip2_destdir.patch
-	make 
+	patch -Np1 -i /usr/ports/bzip2/bzip2_destdir.patch
+	make
 	make DESTDIR=$PKG PREFIX=/usr install
 }

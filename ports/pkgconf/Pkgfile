@@ -1,13 +1,11 @@
 name=pkgconf
 version=3.0.11
-source=https://github.com/pkgconf/pkgconf/releases/download/pkgconf-3.0.11/pkgconf-3.0.11.tar.gz
+source=https://github.com/pkgconf/pkgconf/releases/download/$name-$version/$name-$version.tar.gz
 
 build() {
 	cd $name-$version
 	meson setup build --prefix=/usr -Dwith-system-libdir=/lib:/usr/lib -Dwith-system-includedir=/usr/include
 	meson compile -C build
 	DESTDIR=$PKG meson install -C build
-	ln -sf pkgconf /usr/bin/pkg-config
-	touch /var/lib/witch/$name
-	echo "/usr/bin/pkg-config" >> /var/lib/witch/$name
+	ln -sf pkgconf $PKG/usr/bin/pkg-config
 }

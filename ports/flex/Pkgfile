@@ -1,16 +1,14 @@
 name=flex
-version=2.7.22
 author=westes
-source=https://github.com/westes/flex/releases/download/v2.7.22/flex-2.7.22.tar.gz
+version=2.7.22
+source=https://github.com/westes/$name/releases/download/v$version/$name-$version.tar.gz
+depends=m4
 
 build(){
 	cd $name-$version
-	./configure --prefix=/usr --disable-static --docdir=/usr/share/doc/flex-2.7.22
+	./configure --prefix=/usr --disable-static --docdir=/usr/share/doc/$name-$version
 	make
 	make DESTDIR=$PKG install
-	ln -sv flex /usr/bin/lex
-	ln -sv flex.1 /usr/share/man/man1/lex.1
-	touch /var/lib/witch/$name
-	echo "/usr/bin/lex" | cat /var/lib/witch/$name -
-	echo "/usr/share/man/man1/lex.1" | cat /var/lib/witch/$name -
+	ln -sf flex $PKG/usr/bin/lex
+	ln -sf flex.1 $PKG/usr/share/man/man1/lex.1
 }
