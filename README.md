@@ -2,13 +2,12 @@
 This is being tested on a pre-made distro (arch specifically) and therefore assumes that some packages (gettext, ninja, meson etc) are installed by default or are otherwise already installed. If you have somehow made a distro without it, or are not on linux, good luck. This package manager has NOT been tested with musl libc
 
 # What we have
-* Installing
+* Installing (source and bin in the case of ninja)
 * Dependency resolution
 * Removing
 * get author of package
 
 # Issues
-* Does not remove symlinks or anything added after build
 * If a dependency build fails, it will still attempt to install the original package. Assuming the makefile is set up properly, however, nothing will end up breaking... theoretically
 
 # How to Install

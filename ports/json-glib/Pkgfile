@@ -1,0 +1,13 @@
+name=json-glib
+author=GNOME
+version=1.9.2
+source=htt[s://download.gnome.org/sources/$name/1.9/$name-$version.tar.xz
+depends=pkgconf,gobject-introspection,ninja
+
+build() {
+    cd $name-$version
+    mkdir _build
+    meson --prefix=/usr _build .
+    ninja -C _build
+    DESTDIR=$PKG ninja -C _build install
+}

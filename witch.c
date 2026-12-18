@@ -15,7 +15,7 @@ char **split_depends(char *line) {
     char *token;
 
     if (!tokens) {
-        fprintf(stderr, "shell: allocation error\n");
+        fprintf(stderr, "depends: allocation error\n");
         exit(EXIT_FAILURE);
     }
 

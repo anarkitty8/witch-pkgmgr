@@ -1,0 +1,12 @@
+name=gobject-introspection
+author=GNOME
+version=1.86.0
+source=https://download.gnome.org/sources/$name/1.86/$name-$version.tar.xz
+depends=flex,bison,bzip2,pkgconf
+
+build() {
+    cd $name-$version
+    meson setup build --prefix=/usr --buildtype=release
+    meson compile -C build
+    DESTDIR=$PKG meson install -C build
+}
