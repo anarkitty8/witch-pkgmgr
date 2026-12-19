@@ -1,0 +1,13 @@
+name=yyjson
+author=ibireme
+version=0.13.0
+source=https://github.com/ibireme/yyjson/archive/refs/tags/0.13.0.tar.gz
+
+build(){
+    cd $name-$version
+    cmake -E make_directory build
+    cd build
+    cmake .. -DBUILD_SHARED_LIBS=ON -DCMAKE_INSTALL_PREFIX='/usr'
+    cmake --build .
+    DESTDIR=$PKG cmake --install .
+}
