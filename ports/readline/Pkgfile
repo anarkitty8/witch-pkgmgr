@@ -1,0 +1,14 @@
+name=readline
+author=GNOME
+version=8.3
+source=https://ftp.gnu.org/gnu/readline/readline-8.3.tar.gz
+depends=ncurses
+
+build() {
+    cd $name-$version
+    ./configure --prefix=/usr
+    make SHLIB_LIBS="-lncursesw"
+    DESTDIR=$PKG make SHLIB_LIBS="-lncursesw" install
+    install -v -m644 doc/*.{ps,pdf,html,dvi} /usr/share/doc/$name-$version
+
+}

@@ -1,0 +1,13 @@
+name=nlohmann-json
+author=nlohmann
+version=3.12.0
+source=https://github.com/nlohmann/json/archive/refs/tags/v$version.tar.gz
+
+build(){
+    cd json-$version
+    mkdir build
+    cd build
+    cmake .. -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=/usr/lib -Wno-author
+    cmake --build .
+    DESTDIR=$PKG cmake --install .
+}

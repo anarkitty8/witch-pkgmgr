@@ -1,0 +1,15 @@
+name=libxml2
+author=GNOME
+version=2.15.4
+source=https://gitlab.gnome.org/GNOME/libxml2/-/archive/v2.15.4/libxml2-v2.15.4.tar.gz
+depends=icu,ninja
+
+build(){
+    cd $name-v$version
+    mkdir build
+    cd build
+    meson setup .. --prefix=/usr --buildtype=release -Dicu=enabled
+    ninja
+    DESTDIR=$PKG ninja install
+    sed "s/--static/--shared/" -i /usr/bin/xml2-config
+}

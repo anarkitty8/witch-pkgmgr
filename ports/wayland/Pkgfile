@@ -1,0 +1,14 @@
+name=wayland
+author=wayland
+version=1.26.0
+source=https://gitlab.freedesktop.org/wayland/wayland/-/archive/1.26.0/wayland-1.26.0.tar.gz
+depends=libxml2,ninja
+
+build(){
+    cd $name-$version
+    mkdir build
+    cd build
+    meson setup .. --prefix=/usr --buildtype=release -Ddocumentation=false
+    ninja
+    DESTDIR=$PKG ninja install
+}

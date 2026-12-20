@@ -1,0 +1,14 @@
+name=wayland-protocols
+author=wayland
+version=1.50
+source=https://gitlab.freedesktop.org/wayland/wayland-protocols/-/archive/1.50/wayland-protocols-1.50.tar.gz
+depends=wayland,ninja
+
+build(){
+    cd $name-$version
+    mkdir build
+    cd build
+    meson setup --prefix=/usr --buildtype=release
+    ninja
+    DESTDIR=$PKG ninja install
+}

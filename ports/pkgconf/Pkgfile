@@ -8,5 +8,4 @@ build() {
 	meson compile -C build
 	DESTDIR=$PKG meson install -C build
 	ln -sf pkgconf $PKG/usr/bin/pkg-config
-	echo "/usr/bin/pkg-config" >> "/var/lib/witch/pkgconf"
 }

@@ -27,11 +27,16 @@ Thank you tony for bringing me to the top of the dunning krueger curve, as well 
 
 * Flatpak will NOT work as most of the dependencies are not written (aside from pkgconf, fuse, bison, ostree), however it can still be installed if all of the deps. are installed through the system's default package manager
 
-# Base dependencies for the Package Manager
+# Base dependencies for the Package Manager that do not exist
 * Meson: for building certain packages
-* glib2-devel (at least for arch): for building ostree
 * curl: for downloading packages
 * gcc: for building the PM and apps
 * make: (for building packages)
-* gobject-introspection (for json-glib, because i can't figure out why they still package it with a module that was removed in the most recent python version)
+
+## Dependencies not made yet
+* glib2-devel (at least for arch): for building ostree
 * cmake (yyjson)
+
+## Python modules not made yet
+The only one that is installable rn is gi-docgen.
+* Python-sphinx (required for a decent amount atm)
