@@ -1,0 +1,11 @@
+name=make
+author=GNU
+version=4.4.1
+source=https://ftp.gnu.org/gnu/make/make-4.4.1.tar.gz
+
+build() {
+    cd $name-$version
+    ./configure --prefix=/usr --disable-dependency-tracking
+    sh build.sh
+    DESTDIR=$PKG ./make install
+}
