@@ -1,0 +1,11 @@
+name=libffi
+author=sourceware
+version=3.4.5
+source=https://github.com/libffi/libffi/releases/download/v3.4.5/libffi-3.4.5.tar.gz
+
+build(){
+    cd $name-$version
+    ./configure --prefix=/usr
+    make
+    make DESTDIR=$PKG install
+}

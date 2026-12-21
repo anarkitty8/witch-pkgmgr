@@ -1,0 +1,12 @@
+name=mtdev
+author=eh
+version=1.1.7
+source=https://bitmath.se/org/code/mtdev/mtdev-1.1.7.tar.gz
+
+build(){
+	cd $name-$version
+	./configure --prefix=/usr --disable-static
+	make
+	make DESTDIR=$PKG install
+	install -Dm644 COPYING -t "$PKG/usr/share/licenses/$name"
+}

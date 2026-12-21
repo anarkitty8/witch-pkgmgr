@@ -1,6 +1,7 @@
 name=pkgconf
 version=3.0.11
 source=https://github.com/pkgconf/pkgconf/releases/download/$name-$version/$name-$version.tar.gz
+depends=ninja
 
 build() {
 	cd $name-$version
