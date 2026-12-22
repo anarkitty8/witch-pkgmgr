@@ -28,13 +28,12 @@ Thank you tony for bringing me to the top of the dunning krueger curve, as well 
 * Flatpak will NOT work as most of the dependencies are not written (aside from pkgconf, fuse, bison, ostree), however it can still be installed if all of the deps. are installed through the system's default package manager
 
 # Base dependencies for the Package Manager that do not exist
-* gcc: for building the PM and apps
+* gcc: for building the PM and apps (This will also pull in g++)
 
 ## Dependencies not made yet
 * Meson: for building certain packages
-* curl: for downloading packages
+* curl: for downloading packages (usually pre-installed)
 * glib2-devel (at least for arch): for building ostree
-* cmake (yyjson)
 
 ## Python modules not made yet
 The only one that is installable rn is gi-docgen.

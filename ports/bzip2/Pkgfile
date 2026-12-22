@@ -2,6 +2,7 @@ name=bzip2
 author=sourceware
 version=1.0.8
 source=https://sourceware.org/pub/$name/$name-$version.tar.gz
+depends=make
 
 build(){
 	cd $name-$version

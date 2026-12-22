@@ -2,6 +2,7 @@ name=icu
 author=unicode
 version=79.1
 source=https://github.com/unicode-org/icu/archive/refs/tags/release-79.1.tar.gz
+depends=make
 
 build(){
     cd $name-release-$version/icu4c/source

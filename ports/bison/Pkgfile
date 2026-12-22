@@ -3,7 +3,7 @@ author=gnu
 version=3.8.2
 release=1
 source=https://ftp.gnu.org/gnu/$name/$name-$version.tar.gz
-depends=m4
+depends=m4,make
 
 build() {
 	cd $name-$version

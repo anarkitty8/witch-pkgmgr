@@ -1,0 +1,13 @@
+name=zlib
+author=z
+version=1.4
+source=https://www.zlib.net/zlib-1.4.tar.gz
+
+build(){
+    cd $name-$version
+    CFLAGS+=" -ffat-lto-objects"
+    ./configure --prefix=/usr
+    make
+    make DESTDIR=$PKG install
+    rm -fv $PKG/usr/lib/libz.a
+}

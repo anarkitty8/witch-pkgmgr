@@ -2,6 +2,7 @@ name=which
 author=gnu
 version=2.26
 source=https://ftp.gnu.org/gnu/$name/$name-$version.tar.gz
+depends=make
 
 build(){
 	cd $name-$version

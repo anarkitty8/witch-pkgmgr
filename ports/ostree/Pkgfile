@@ -2,7 +2,7 @@ name=ostree
 author=ostreedev
 version=2026.7
 source=https://github.com/ostreedev/ostree/releases/download/v$version/lib$name-$version.tar.xz
-depends=autoconf,libfuse,which
+depends=autoconf,libfuse,which,make
 
 build(){
 	cd libostree-$version

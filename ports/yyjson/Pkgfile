@@ -2,6 +2,7 @@ name=yyjson
 author=ibireme
 version=0.13.0
 source=https://github.com/ibireme/yyjson/archive/refs/tags/0.13.0.tar.gz
+depends=cmake
 
 build(){
     cd $name-$version

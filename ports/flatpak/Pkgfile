@@ -1,7 +1,7 @@
 name=flatpak
 version=1.18.6
 source=https://github.com/flatpak/flatpak/archive/refs/tags/$version.tar.gz
-depends=pkgconf,bison,libfuse,ostree
+depends=ninja,pkgconf,bison,libfuse,ostree
 
 build() {
 	cd $name-$version

@@ -3,6 +3,7 @@ author=lua
 version=5.5.1
 source=https://www.lua.org/ftp/lua-5.5.1.tar.gz
 depends=readline
+depends=make
 
 build() {
     cd $name-$version

@@ -2,6 +2,7 @@ name=nlohmann-json
 author=nlohmann
 version=3.12.0
 source=https://github.com/nlohmann/json/archive/refs/tags/v$version.tar.gz
+depends=cmake
 
 build(){
     cd json-$version

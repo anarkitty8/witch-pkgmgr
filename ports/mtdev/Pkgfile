@@ -2,6 +2,7 @@ name=mtdev
 author=eh
 version=1.1.7
 source=https://bitmath.se/org/code/mtdev/mtdev-1.1.7.tar.gz
+depends=make
 
 build(){
 	cd $name-$version

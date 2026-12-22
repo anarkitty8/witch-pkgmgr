@@ -2,6 +2,7 @@ name=gi-docgen
 author=GNOME
 version=2026.1
 source=https://gitlab.gnome.org/GNOME/$name/-/archive/$version/$name-$version.tar.gz
+depends=ninja
 
 build() {
     cd $name-$version

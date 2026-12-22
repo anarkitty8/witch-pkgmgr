@@ -2,7 +2,7 @@ name=flex
 author=westes
 version=2.7.22
 source=https://github.com/westes/$name/releases/download/v$version/$name-$version.tar.gz
-depends=m4
+depends=m4,make
 
 build(){
 	cd $name-$version
