@@ -42,7 +42,7 @@ char **split_depends(char *line) {
 
 int build_loop(char *name, pkg package)
 {
-
+    int result = 0;
     char final_path[1024];
     snprintf(final_path, sizeof(final_path), "%s/%s", DB, name);
     FILE *file2 = fopen(final_path, "r");
@@ -81,8 +81,10 @@ int build_loop(char *name, pkg package)
                     lpkg(depends[i], &package2);
                     build_loop(depends[i], package2);
                     _exit(0);
+		   
                 }
                 waitpid(pid, &status, 0);
+		return WIFEXITED(status) ? WEXITSTATUS(status) : -1;
             }
             if(file!= NULL){
                 fclose(file);

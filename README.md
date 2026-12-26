@@ -7,9 +7,6 @@ This is being tested on a pre-made distro (arch specifically) and therefore assu
 * Removing
 * get author of package
 
-# Issues
-* If a dependency build fails, it will still attempt to install the original package. Assuming the makefile is set up properly, however, nothing will end up breaking... theoretically
-
 # How to Install
 1) Clone and go into directory
 2) gcc -o witch witch.c utils/*.c
