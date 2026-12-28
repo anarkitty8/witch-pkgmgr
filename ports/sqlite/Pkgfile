@@ -1,0 +1,69 @@
+name=sqlite
+version=3.55.0
+depends=zlib,readline,tcl,patch
+source=https://www.sqlite.org/2026/sqlite-src-3550000.zip
+
+build(){
+	cd sqlite-src-3550000
+	echo "Downloading Patch"
+	curl -fL -# -O https://gitlab.archlinux.org/archlinux/packaging/packages/sqlite/-/raw/main/sqlite-lemon-system-template.patch?ref_type=heads&inline=false
+	patch -Np1 -i sqlite-lemon-system-template.patch
+
+	# all taken from arch PKGBUILD
+
+	export CFLAGS="${CFLAGS/_FORTIFY_SOURCE=3/_FORTIFY_SOURCE=2}"
+ 	export CXXFLAGS="${CXXFLAGS/_FORTIFY_SOURCE=3/_FORTIFY_SOURCE=2}"
+
+  	export CPPFLAGS="$CPPFLAGS \
+        -DSQLITE_ENABLE_COLUMN_METADATA=1 \
+        -DSQLITE_ENABLE_UNLOCK_NOTIFY \
+        -DSQLITE_ENABLE_DBSTAT_VTAB=1 \
+        -DSQLITE_ENABLE_FTS3_PARENTHESIS \
+        -DSQLITE_SECURE_DELETE \
+        -DSQLITE_ENABLE_STMTVTAB \
+        -DSQLITE_ENABLE_STAT4 \
+        -DSQLITE_MAX_VARIABLE_NUMBER=250000 \
+        -DSQLITE_MAX_EXPR_DEPTH=10000 \
+        -DSQLITE_ENABLE_MATH_FUNCTIONS"
+
+	./configure --prefix=/usr \
+    	--disable-static \
+    	--enable-session \
+    	--enable-fts3 \
+    	--fts4 \
+    	--fts5 \
+    	--rtree \
+    	--soname=legacy
+
+	sed -i 's/$(B.cc) -o \$@ $(TOP)\/tool\/lemon.c/$(B.cc) $(LDFLAGS) -o $@ $(TOP)\/tool\/lemon.c/' main.mk
+  	sed -i -e 's/$(LDFLAGS.libsqlite3)/ -Wl,-O1,--as-needed \0/g' main.mk
+	make
+	make dbhash dbtotxt index_usage showdb showjournal showshm \
+        showstat4 showwal sqldiff sqlite3_analyzer \
+        sqlite3_expert sqlite3_rsync sqltclsh
+
+	make DESTDIR=$PKG install
+	install -m755 dbhash dbtotxt index_usage  showdb showjournal showshm \
+         showstat4 showwal sqldiff sqlite3_expert sqlite3_rsync $PKG/usr/bin/
+
+	 # install manpage
+  	 install -m755 -d $PKG/usr/share/man/man1
+  	 install -m644 sqlite3.1 $PKG/usr/share/man/man1/
+
+  	 # split out tcl extension
+  	 mkdir tcl
+
+
+	 install -m755 -d $PKG/usr/lib
+	 install -m755 sqltclsh $PKG/usr/bin/
+
+	 #sqlite-analyzer
+	 install -m755 -d $PKG/usr/bin
+	 install -m755 sqlite3_analyzer $PKG/usr/bin/
+
+	 # lemon
+	 install -Dm755 lemon $PKG/usr/bin/lemon
+	 install -Dm644 lempar.c $PKG/usr/share/lemon/lempar.c
+
+
+}

@@ -17,6 +17,9 @@ This is being tested on a pre-made distro (arch specifically) and therefore assu
 USE AT YOUR OWN RISK!!! 
 This WILL overwrite apps already installed by your package manager and will NOT notify them. Be very careful.
 
+# TODO
+* Add Lzip port
+
 # Also Important
 The main portion was copied from tony btw's tutorial, though with a few small changes that were necessary in my testing on Ubuntu.
 However, the author command and dependency resolution were my own additions.

@@ -9,6 +9,7 @@ build() {
     ./configure --prefix=/usr
     make SHLIB_LIBS="-lncursesw"
     DESTDIR=$PKG make SHLIB_LIBS="-lncursesw" install
-    install -v -m644 doc/*.{ps,pdf,html,dvi} /usr/share/doc/$name-$version
+    mkdir -p $PKG/usr/share/doc/$name-$version
+    install -v -m644 doc/*.{ps,pdf,html,dvi} $PKG/usr/share/doc/$name-$version
 
 }
