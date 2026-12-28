@@ -1,0 +1,12 @@
+name=perl-timedate
+author=cpan
+version=2.40
+source=https://github.com/cpan-authors/TimeDate/archive/refs/tags/v$version.tar.gz
+depends=perl
+
+build() {
+	cd v$version
+	perl Makefile.PL INSTALLDIRS=vendor
+	make
+	make DESTDIR=$PKG install
+}

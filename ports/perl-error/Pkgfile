@@ -1,0 +1,12 @@
+name=perl-error
+author=perl
+version=0.17032
+source=https://search.cpan.org/CPAN/authors/id/S/SH/SHLOMIF/Error-$version.tar.gz
+depends=perl
+
+build(){
+	cd Error-$version
+	perl Makefile.PL INSTALLDIRS=vendor
+	make
+	make DESTDIR=$PKG install
+}

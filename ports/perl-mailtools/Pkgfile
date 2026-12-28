@@ -1,0 +1,12 @@
+name=perl-mailtools
+author=cpan
+version=2.22
+source=https://search.cpan.org/CPAN/authors/id/M/MA/MARKOV/MailTools-$version.tar.gz
+depends=perl-timedate
+
+build() {
+	cd MailTools-$version
+	perl Makefile.PL INSTALLDIRS=vendor
+	make
+	make DESTDIR=$PKG install
+}

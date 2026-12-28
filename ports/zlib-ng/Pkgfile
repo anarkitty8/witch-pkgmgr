@@ -1,0 +1,37 @@
+name=zlib-ng
+author=dead2
+version=2.3.3
+source=https://github.com/$name/$name/archive/refs/tags/$version.tar.gz
+depends=cmake,ninja
+
+build() {
+	cd $name-$version
+	cmake -B build \
+	-G Ninja \
+	-DCMAKE_BUILD_TYPE=None \
+	-DCMAKE_INSTALL_PREFIX=/usr \
+	-DCMAKE_INSTALL_LIBDIR=lib \
+	-Wno-dev \
+	-DWITH_GTEST=OFF \
+	-DBUILD_SHARED_LIBS=ON
+	cmake --build build
+
+	cmake -B build-compat \
+	-G Ninja \
+	-DCMAKE_BUILD_TYPE=None \
+	-DCMAKE_INSTALL_PREFIX=/usr \
+	-DCMAKE_INSTALL_LIBDIR=lib \
+	-Wno-dev \
+	-DWITH_GTEST=OFF \
+	-DBUILD_SHARED_LIBS=ON \
+	-DZLIB_COMPAT=ON
+	cmake --build build-compat
+
+	DESTDIR=$PKG cmake --install build
+	install -Dm 644 LICENSE.md -t $PKG/usr/share/licenses/$name
+	install -Dm 644 README.md -t $PKG/usr/share/doc/$name
+
+	DESTDIR=$PKG cmake --install build-compat
+	install -Dm 644 LICENSE.md -t $PKG/usr/share/licenses/$name
+	install -Dm 644 README.md -t $PKG/usr/share/doc/$name
+}

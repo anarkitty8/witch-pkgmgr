@@ -31,6 +31,7 @@ Thank you tony for bringing me to the top of the dunning krueger curve, as well 
 * Meson: for building certain packages
 * curl: for downloading packages (usually pre-installed)
 * glib2-devel (at least for arch): for building ostree
+* unzip (ninja)
 
 ## Python modules not made yet
 The only one that is installable rn is gi-docgen.
