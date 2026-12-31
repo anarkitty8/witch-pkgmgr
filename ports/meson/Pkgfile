@@ -1,0 +1,8 @@
+name=meson
+version=1.13.1
+source=https://github.com/mesonbuild/$name/releases/download/$version/$name-$version-py3-none-any.whl
+depends=python-installer,python-wheel
+
+build() {
+    python -m installer --destdir="$PKG" *.whl
+}

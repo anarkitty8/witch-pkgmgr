@@ -33,7 +33,6 @@ Thank you tony for bringing me to the top of the dunning krueger curve, as well 
 * curl: for downloading packages (usually pre-installed)
 
 ## Dependencies not made yet
-* Meson: for building certain packages
 * glib2-devel (at least for arch): for building ostree
 * unzip (ninja)
 * asciidoc, xmlto, glib2-devel, rust, cargo (git)

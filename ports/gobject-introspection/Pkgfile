@@ -2,7 +2,7 @@ name=gobject-introspection
 author=GNOME
 version=1.86.0
 source=https://download.gnome.org/sources/$name/1.86/$name-$version.tar.xz
-depends=flex,bison,bzip2,pkgconf
+depends=flex,bison,bzip2,pkgconf,meson
 
 build() {
     cd $name-$version

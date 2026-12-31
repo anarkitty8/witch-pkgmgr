@@ -2,7 +2,7 @@ name=json-glib
 author=GNOME
 version=1.9.2
 source=htt[s://download.gnome.org/sources/$name/1.9/$name-$version.tar.xz
-depends=pkgconf,gobject-introspection,ninja
+depends=pkgconf,gobject-introspection,ninja,meson
 
 build() {
     cd $name-$version

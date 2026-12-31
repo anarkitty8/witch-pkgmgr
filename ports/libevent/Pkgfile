@@ -1,0 +1,25 @@
+name=libevent
+version=2.1.13
+source=https://github.com/libevent/libevent/releases/download/release-2.1.13-stable/libevent-2.1.13-stable.tar.gz
+depends=cmake,ninja,git
+
+build() {
+
+	local cmake_options=(
+	-B build
+	-S libevent-$version-stable
+	-D CMAKE_BUILD_TYPE=None
+	-D CMAKE_INSTALL_PREFIX=/usr
+	-D CMAKE_POLICY_VERSION_MINIMUM=3.5
+	-D CMAKE_SKIP_INSTALL_RPATH=TRUE
+	-D EVENT__DISABLE_REGRESS=OFF
+	-D EVENT__DOXYGEN=OFF
+	-D EVENT__LIBRARY_TYPE=SHARED
+	-G Ninja)
+	cmake "${cmake_options[@]}"
+	cmake --build build
+
+	DESTDIR=$PKG cmake --install build
+	mkdir -p doc/usr/share mv {$PKG,doc}/usr/share/doc
+	install -Dt $PKG/usr/share/licenses/$name -vm644 libevent-$version-stable/LICENSE
+}

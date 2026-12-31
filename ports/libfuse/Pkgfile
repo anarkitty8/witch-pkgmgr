@@ -2,7 +2,7 @@ name=libfuse
 author=libfuse
 version=3.18.3
 source=https://github.com/libfuse/libfuse/archive/refs/tags/fuse-$version.tar.gz
-depends=ninja
+depends=ninja,meson
 
 build() {
 	cd $name-fuse-$version

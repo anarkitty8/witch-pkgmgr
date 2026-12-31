@@ -1,0 +1,11 @@
+name=tmux
+version=3.8b
+source=https://github.com/tmux/tmux/releases/download/3.8b/tmux-3.8b.tar.gz
+depends=libutempter,libevent,ncurses,bison
+
+build(){
+    cd $name-3.8b
+    ./configure --prefix=/usr --enable-utempter
+    make
+    make DESTDIR=$PKG install
+}

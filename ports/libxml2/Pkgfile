@@ -2,7 +2,7 @@ name=libxml2
 author=GNOME
 version=2.15.4
 source=https://gitlab.gnome.org/GNOME/libxml2/-/archive/v2.15.4/libxml2-v2.15.4.tar.gz
-depends=icu,ninja
+depends=icu,ninja,meson
 
 build(){
     cd $name-v$version
