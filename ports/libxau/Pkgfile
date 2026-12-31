@@ -1,0 +1,14 @@
+name=libxau
+version=1.0.12
+source=https://xorg.freedesktop.org/releases/individual/lib/libXau-$version.tar.xz
+depends=xorgproto,meson,ninja
+
+build() {
+    cd libXau-$version
+    meson build
+    meson configure build
+    meson compile -C build
+
+    meson install -C build --destdir $PKG
+    install -Dvm644 COPYING $PKG/usr/share/licenses/$name/COPYING
+}

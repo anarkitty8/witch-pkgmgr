@@ -1,0 +1,18 @@
+name=libxcb
+version=1.17.0
+source=https://xorg.freedesktop.org/archive/individual/lib/$name-$version.tar.xz
+depends=libxau,libxdmcp,xcb-proto,libxslt,xorg-util-macros,xorgproto
+
+build() {
+    cd $name-$version
+    ./configure --prefix=/usr \
+        --enable-xinput \
+        --enable-xkb \
+        --disable-static
+    sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0/g' libtool
+    make
+    make DESTDIR=$PKG install
+
+    install -m755 -d $PKG/usr/share/licenses/$name
+    install -m644 COPYING $PKG/usr/share/licenses/$name
+}

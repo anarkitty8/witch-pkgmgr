@@ -1,0 +1,13 @@
+name=xtrans
+version=1.6.0
+source=https://xorg.freedesktop.org/releases/individual/lib/$name-$version.tar.xz
+depends=make
+build() {
+    cd $name-$version
+    ./configure --prefix=/usr
+    make
+    make DESTDIR=$PKG install
+
+    install -m755 -d $PKG/usr/share/licenses/$name
+    install -m644 COPYING $PKG/usr/share/licenses/$name
+}

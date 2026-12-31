@@ -1,0 +1,11 @@
+name=xorg-util-macros
+version=1.20.2
+source=https://xorg.freedesktop.org/releases/individual/util/util-macros-$version.tar.xz
+
+build() {
+    cd util-macros-$version
+    ./configure --prefix=/usr
+    make
+    make DESTDIR=$PKG install
+    install -vDm644 COPYING $PKG/usr/share/licenses/$name/COPYING
+}

@@ -1,0 +1,14 @@
+name=libxdmcp
+version=1.1.5
+source=https://xorg.freedesktop.org//releases/individual/lib/libXdmcp-$version.tar.xz
+depends=xorgproto,xorg-util-macros,make
+
+build(){
+    cd libXdmcp-$version
+    ./configure --prefix=/usr --sysconfdir=/etc --disable-static
+    make
+    make DESTDIR=$PKG install
+
+    install -vm755 -d $PKG/usr/share/licenses/$name
+    install -vm644 COPYING $PKG/usr/share/licenses/$name/
+}

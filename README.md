@@ -28,7 +28,7 @@ Thank you tony for bringing me to the top of the dunning krueger curve, as well 
 
 * Flatpak will NOT work as most of the dependencies are not written (aside from pkgconf, fuse, bison, ostree), however it can still be installed if all of the deps. are installed through the system's default package manager
 
-# Base dependencies for the Package Manager that do not exist
+# Base dependencies for the Package Manager
 * gcc: for building the PM and apps (This will also pull in g++)
 * curl: for downloading packages (usually pre-installed)
 
@@ -37,6 +37,7 @@ Thank you tony for bringing me to the top of the dunning krueger curve, as well 
 * unzip (ninja)
 * asciidoc, xmlto, glib2-devel, rust, cargo (git)
 * automake (xmlto)
+* libtool
 
 ## Python modules
 ### Available
@@ -53,3 +54,9 @@ Thank you tony for bringing me to the top of the dunning krueger curve, as well 
 * python-typing-extensions
 ### Unavailable
 * Python-sphinx (required for a decent amount atm)
+
+## Perl Modules
+### Available
+* perl-error
+* perl-mailtools
+* perl-timedate

@@ -1,0 +1,15 @@
+name=xorg-xkbcomp
+version=1.5.0
+source=https://gitlab.freedesktop.org/xorg/app/xkbcomp.git
+depends=libxkbfile,xorg-util-macros,libx11,autoconf,make
+
+build(){
+    cd xkbcomp
+    autoreconf -fiv
+    ./configure --prefix=/usr
+    make
+    make DESTDIR=$PKG install
+
+    install -d m755 $PKG/usr/share/licenses/$name
+    install -m644 COPYING $PKG/usr/share/licenses/$name
+}

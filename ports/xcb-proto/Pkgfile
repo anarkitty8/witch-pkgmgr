@@ -1,0 +1,14 @@
+name=xcb-proto
+version=1.17.0
+source=https://xorg.freedesktop.org/archive/individual/proto/$name-$version.tar.xz
+depends=libxml2,make
+
+build() {
+    cd $name-$version
+    ./configure --prefix=/usr
+    make
+    make DESTDIR=$PKG install
+
+    install -m755 -d $PKG/usr/share/licenses/$name
+    install -m644 COPYING $PKG/usr/share/licenses/$name
+}

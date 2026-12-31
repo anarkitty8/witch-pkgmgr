@@ -6,7 +6,6 @@ build(){
      git clone https://gitlab.archlinux.org/archlinux/python-bootstrap.git
     git clone https://github.com/pypa/wheel.git
     git clone https://github.com/pypa/packaging
-    git clone https://github.com/pypa/build.git
     git clone https://github.com/pypa/flit.git
     git clone https://github.com/pypa/pyproject-hooks
     git clone https://github.com/pypa/setuptools.git

@@ -27,20 +27,22 @@ extern int bpkg(pkg *package){
     if(run(NULL, clean) != 0 || run(NULL, make_dir) != 0) return -1;
 
     int git = 1;
-    if(strcmp(last_n(package->source, 4), ".git") != 0){
+    int wheel = 1;
+    if (strcmp(last_n(package->source, 4), ".git") == 0){
+        char *clone[] = {"git", "clone", package->source, NULL};
+        if (run(src_dir, clone) != 0) return -1;
+    }
+    if(strcmp(last_n(package->source, 4), ".git") != 0 && strcmp(last_n(package->source, 4), ".whl") != 0){
         if(fpkg(package->source, src_dir) != 0) return -1;
         git = 0;
-    }
-    int wheel = 1;
-    if(strcmp(last_n(package->source, 4), ".whl") != 0){
-        if (fpkg(package->source, src_dir) != 0) return -1;
         wheel = 0;
     }
 
-
     char *tarball = strrchr(package->source, '/') + 1;
     if(!git && !wheel){
-        if(strcmp(last_n(tarball, 6), "tar.gz") == 0 ||strcmp(last_n(tarball, 6), "tar.xz") == 0|| strcmp(last_n(tarball, 6), "tar.lz") == 0 || strcmp(last_n(tarball, 7), "tar.bz2") == 0){
+        if(strcmp(last_n(tarball, 6), "tar.gz") == 0 ||strcmp(last_n(tarball, 6), "tar.xz") == 0|| strcmp(last_n(tarball, 6), "tar.lz") == 0 ||
+            strcmp(last_n(tarball, 7), "tar.bz2") == 0)
+        {
             char *extract[] = {"tar", "-xvf", tarball, NULL};
             if(run(src_dir, extract) != 0) return -1;
         } else if (strcmp(last_n(tarball, 3), "zip") == 0){

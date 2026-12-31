@@ -1,0 +1,17 @@
+name=xkeyboard-config
+version=2.49
+source=https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config.git
+depends=libxslt,meson,xorg-xkbcomp,ninja
+
+build() {
+    cd $name
+    meson build
+    meson configure --prefix=/usr build \
+        -D compat-rules=true \
+        -D xorg-rules-symlinks=true
+    ninja -C build
+
+    DESTDIR=$PKG ninja -C build install
+    install -m755 -d $PKG/var/lib/xkb
+    install -Dt $PKG/usr/share/licenses/$name -m644 COPYING
+}

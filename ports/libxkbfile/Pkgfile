@@ -1,0 +1,15 @@
+name=libxkbfile
+version=1.2.0
+source=https://xorg.freedesktop.org/releases/individual/lib/$name-$version.tar.xz
+depends=libx11,xorgproto,meson,ninja,xorg-util-macros
+
+build(){
+    cd $name-$version
+    meson build
+    meson configure --prefix=/usr build
+    ninja -C build
+    DESTDIR=$PKG meson install -C build
+
+    install -d m755 $PKG/usr/share/licenses/$name
+    install -m644 COPYING $PKG/usr/share/licenses/$name
+}

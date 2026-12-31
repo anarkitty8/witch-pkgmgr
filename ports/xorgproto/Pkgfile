@@ -1,0 +1,29 @@
+name=xorgproto
+version=2026.1
+source=https://xorg.freedesktop.org/archive/individual/proto/$name-$version.tar.xz
+depends=xorg-util-macros,meson,ninja
+
+build() {
+    cd $name-$version
+    mkdir build
+    meson build
+    ninja -C build
+    DESTDIR=$PKG ninja -C build install
+
+    # docs
+    install -vm755 -d $PKG/usr/share/doc/$name
+    install -vm644 PM_spec $PKG/usr/share/doc/$name
+
+    # licenses
+    install -vm755 -d $PKG/usr/share/licenses/$name
+    install -vm644 COPYING* $PKG/usr/share/licenses/$name
+
+    # remove legacy
+    rm -f $PKG/usr/share/licenses/$name/COPYING-{evieproto,fontcacheproto,lg3dproto,printproto,xcalibrateproto,xf86rushproto}
+
+    # cleanup
+    rm -f $PKG/usr/include/X11/extensions/apple*
+    rm -f $PKG/usr/share/licenses/$name/COPYING-{apple,windows}wmproto
+    rm -f $PKG/usr/share/pkgconfig/applewmproto.pc
+
+}
