@@ -19,6 +19,7 @@ This WILL overwrite apps already installed by your package manager and will NOT 
 
 # TODO
 * Add Lzip port
+* Automake
 
 # Also Important
 The main portion was copied from tony btw's tutorial, though with a few small changes that were necessary in my testing on Ubuntu.
@@ -29,13 +30,15 @@ Thank you tony for bringing me to the top of the dunning krueger curve, as well 
 
 # Base dependencies for the Package Manager that do not exist
 * gcc: for building the PM and apps (This will also pull in g++)
+* curl: for downloading packages (usually pre-installed)
 
 ## Dependencies not made yet
 * Meson: for building certain packages
-* curl: for downloading packages (usually pre-installed)
 * glib2-devel (at least for arch): for building ostree
 * unzip (ninja)
+* asciidoc, xmlto, glib2-devel, rust, cargo (git)
+* automake (xmlto)
 
 ## Python modules not made yet
-The only one that is installable rn is gi-docgen.
+The only one that is installable rn is gi-docgen, python-installer.
 * Python-sphinx (required for a decent amount atm)

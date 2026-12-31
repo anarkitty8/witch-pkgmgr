@@ -26,19 +26,25 @@ extern int bpkg(pkg *package){
     char *make_dir[] = {"mkdir", "-p", src_dir, pkg_dir, NULL};
     if(run(NULL, clean) != 0 || run(NULL, make_dir) != 0) return -1;
 
-    if(fpkg(package->source, src_dir) != 0) return -1;
+    int git = 1;
+    if(strcmp(last_n(package->source, 4), ".git") != 0){
+        if(fpkg(package->source, src_dir) != 0) return -1;
+        git = 0;
+    }
 
 
     char *tarball = strrchr(package->source, '/') + 1;
-    if(strcmp(last_n(tarball, 6), "tar.gz") == 0 ||strcmp(last_n(tarball, 6), "tar.xz") == 0|| strcmp(last_n(tarball, 6), "tar.lz") == 0){
-        char *extract[] = {"tar", "-xvf", tarball, NULL};
-        if(run(src_dir, extract) != 0) return -1;
-    } else if (strcmp(last_n(tarball, 3), "zip") == 0){
-        char *extract[] = {"unzip", tarball, NULL};
-        if(run(src_dir, extract) != 0) return -1;
-    } else{
-        fprintf(stderr, "Unsupported Compression type\n");
-        return -1;
+    if(!git){
+        if(strcmp(last_n(tarball, 6), "tar.gz") == 0 ||strcmp(last_n(tarball, 6), "tar.xz") == 0|| strcmp(last_n(tarball, 6), "tar.lz") == 0 || strcmp(last_n(tarball, 7), "tar.bz2") == 0){
+            char *extract[] = {"tar", "-xvf", tarball, NULL};
+            if(run(src_dir, extract) != 0) return -1;
+        } else if (strcmp(last_n(tarball, 3), "zip") == 0){
+            char *extract[] = {"unzip", tarball, NULL};
+            if(run(src_dir, extract) != 0) return -1;
+        } else{
+            fprintf(stderr, "Unsupported Compression type\n");
+            return -1;
+        }
     }
 
     char command[512];

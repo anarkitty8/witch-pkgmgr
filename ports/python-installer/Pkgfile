@@ -1,0 +1,35 @@
+name=python-installer
+version=3.14.0
+source=https://github.com/pypa/installer.git
+
+build(){
+    git clone https://gitlab.archlinux.org/archlinux/python-bootstrap.git
+    git clone https://github.com/pypa/wheel.git
+    git clone https://github.com/pypa/packaging
+    git clone https://github.com/pypa/build.git
+    git clone https://github.com/pypa/flit.git
+    git clone https://github.com/pypa/pyproject-hooks
+    git clone https://github.com/pypa/setuptools.git
+    git clone https://github.com/pypa/installer.git
+
+    cd python-bootstrap
+    git submodule init
+
+    git config submodule.external/build.url ../build
+    git config submodule.external/flit.url ../flit
+    git config submodule.external/installer.url ../installer
+    git config submodule.external/wheel.url ../wheel
+    git config submodule.external/packaging.url ../packaging
+    git config submodule.external/pyproject-hooks.url ../pyproject-hooks
+    git config submodule.external/setuptools.url ../setuptools
+
+    git -c protocol.file.allow=always submodule update
+    git submodule update --init --recursive
+
+    python -m bootstrap.build
+
+    python -m bootstrap.install dist/installer-*-py3-none-any.whl -d $PKG
+    install -vDm 544 external/installer/LICENSE -t $PKG/usr/share/licenses/$name
+    rm $PKG/usr/lib/python*/site-packages/installer/_scripts/*.exe
+
+}
