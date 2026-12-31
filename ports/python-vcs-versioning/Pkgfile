@@ -1,0 +1,12 @@
+name=python-vcs-versioning
+version=2.6.0
+source=https://github.com/pypa/setuptools-scm/archive/refs/tags/vcs-versioning-v$version.tar.gz
+depends=python-build,python-installer,python-packaging,python-setuptools
+
+build() {
+    cd setuptools-scm-vcs-versioning-v$version/vcs-versioning
+    python -m build --wheel --no-isolation
+    python -m installer --destdir="$PKG" dist/*.whl
+
+    install -vDm644 -t "$PKG/usr/share/licenses/$name" LICENSE.txt
+}

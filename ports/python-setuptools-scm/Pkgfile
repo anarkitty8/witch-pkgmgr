@@ -1,0 +1,12 @@
+name=python-setuptools-scm
+version=10.3.4
+source=https://github.com/pypa/setuptools-scm/archive/refs/tags/setuptools-scm-v$version.tar.gz
+depends=python-packaging,python-vcs-versioning,python-build,python-installer,python-setuptools,python-wheel
+
+build() {
+    cd setuptools-scm-setuptools-scm-v$version/setuptools-scm
+    python -m build --wheel --skip-dependency-check --no-isolation
+    python -m installer --destdir="$PKG" dist/*.whl
+
+    install -vDm644 -t "$PKG/usr/share/licenses/$name" LICENSE
+}

@@ -1,0 +1,12 @@
+name=python-typing-extensions
+version=4.16.0
+source=https://github.com/python/typing_extensions/archive/refs/tags/4.16.0.tar.gz
+depends=python-build,python-flit-core,python-installer
+
+build() {
+    cd typing_extensions-$version
+    python -m build --wheel --skip-dependency-check --no-isolation
+    python -m installer --destdir="$PKG" dist/*.whl
+
+    install -vDm644 -t "$PKG/usr/share/licenses/$name" LICENSE
+}

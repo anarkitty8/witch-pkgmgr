@@ -1,0 +1,13 @@
+name=python-packaging
+version=26.4
+source="https://github.com/pypa/packaging/archive/$version/$name-$version.tar.gz"
+depends=python-build,python-installer,python-flit-core,python-pyproject-hooks
+
+build() {
+    cd packaging-$version
+    python -m build -wn --skip-dependency-check
+    python -m installer --destdir="$PKG" dist/*.whl
+
+    install -vDm644 -t "$PKG/usr/share/licenses/$name" LICENSE*
+
+}
