@@ -39,6 +39,18 @@ Thank you tony for bringing me to the top of the dunning krueger curve, as well 
 * asciidoc, xmlto, glib2-devel, rust, cargo (git)
 * automake (xmlto)
 
-## Python modules not made yet
-The only one that is installable rn is gi-docgen, python-installer.
+## Python modules
+### Available
+* gi-docgen
+* python-installer
+* python-build
+* python-wheel
+* python-flit-core
+* python-pyproject-hooks
+* python-packaging
+* python-setuptools
+* python-vcs-versioning
+* python-setuptools-scm
+* python-typing-extensions
+### Unavailable
 * Python-sphinx (required for a decent amount atm)
