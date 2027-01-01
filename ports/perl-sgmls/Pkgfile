@@ -1,0 +1,21 @@
+name=perl-sgmls
+version=1.1
+source=https://search.cpan.org/CPAN/authors/id/R/RA/RAAB/SGMLSpm-$version.tar.gz
+depends=perl
+
+build() {
+    cd SGMLSpm-$version
+    find . -type f -exec chmod 0644 {} \;
+
+    export \
+		PERL_MM_USE_DEFAULT=1 \
+		PERL_AUTOINSTALL=--skipdeps \
+		PERL_MM_OPT="INSTALLDIRS=vendor DESTDIR='"$PKG"'" \
+		PERL_MB_OPT="--installdirs vendor --destdir '"$PKG"'" \
+		MODULEBUILDRC=/dev/null
+
+    perl Makefile.PL
+    make
+    make install
+    ln -sv /usr/bin/vendor_perl/sgmlspl.pl $PKG/usr/bin/sgmlspl
+}

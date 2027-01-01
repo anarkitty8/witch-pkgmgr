@@ -1,0 +1,33 @@
+name=docbook-sgml
+version=4.5
+source=https://archive.docbook.org/sgml/$version/docbook-$version.zip
+depends=sgml-common,make
+
+build() {
+    local DTDDIR="usr/share/sgml/docbook-sgml-$version"
+    sed -i \
+        -e '/ISO 8879/d' \
+        -e '/gml/d' \
+        docbook.cat
+
+    # Add support for previous versions.
+    cat >> docbook.cat << "EOF"
+
+  -- Begin Single Major Version catalog changes --
+
+PUBLIC "-//OASIS//DTD DocBook V4.4//EN" "docbook.dtd"
+PUBLIC "-//OASIS//DTD DocBook V4.3//EN" "docbook.dtd"
+PUBLIC "-//OASIS//DTD DocBook V4.2//EN" "docbook.dtd"
+PUBLIC "-//OASIS//DTD DocBook V4.1//EN" "docbook.dtd"
+PUBLIC "-//OASIS//DTD DocBook V4.0//EN" "docbook.dtd"
+
+  -- End Single Major Version catalog changes --
+
+EOF
+
+
+    install -dm755 $PKG/$DTDDIR
+    install -m644 docbook.cat $PKG/$DTDDIR/catalog
+    install -m644 *.dtd *.mod *.dcl $PKG/$DTDDIR
+
+}

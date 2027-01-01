@@ -1,0 +1,15 @@
+name=sgml-common
+version=0.6.3
+source=https://www.sourceware.org/pub/docbook-tools/new-trials/SOURCES/$name-$version.tgz
+depends=make,autoconf
+
+build() {
+    curl -fL -O https://gitlab.archlinux.org/archlinux/packaging/packages/sgml-common/-/raw/main/sgml-common-0.6.3-manpage-1.patch
+    cd $name-$version
+    patch -Np1 -i ../sgml-common-0.6.3-manpage-1.patch
+
+    autoreconf -fiv
+    ./configure --prefix=/usr --sysconfdir=/etc
+    make
+    make DESTDIR=$PKG docdir=/usr/share/doc install
+}

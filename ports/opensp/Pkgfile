@@ -1,0 +1,35 @@
+name=opensp
+version=1.5.2
+source=https://downloads.sourceforge.net/project/openjade/opensp/$version/OpenSP-$version.tar.gz
+depends=perl,sgml-common,docbook-sgml,docbook-xsl,autoconf
+
+build() {
+    cd OpenSP-$version
+    autoreconf -fiv
+    ./configure --prefix=/usr \
+    --mandir=/usr/share/man \
+    --disable-nls \
+    --enable-http \
+    --enable-default-catalog=/etc/sgml/catalog \
+    --enable-default-search-path=/usr/share/sgml:/usr/share/xml \
+    --enable-xml-messages
+  sed -i 's|/usr/share/sgml/docbook/xml-dtd-4.1.2/docbookx.dtd|/usr/share/sgml/docbook-sgml-4.5/docbookx.dtd|' docsrc/*.xml
+  sed -i -e 's/ -shared / -Wl,-O1,--as-needed\0/g' libtool
+  make
+
+  make DESTDIR=$PKG install
+
+   # add symlinks for compatibility with jade, see FS#49775 (arch pkgbuild)
+  for file in nsgmls sgmlnorm spam spcat spent sx ; do
+    ln -s o$file "$PKG"/usr/bin/$file
+    echo ".so man1/o${file}.1" > "$PKG"/usr/share/man/man1/${file}.1
+  done
+  ln -v -sf libosp.so "$PKG"/usr/lib/libsp.so
+
+  # Rename sx to sgml2xml; FS#49792
+  mv "$PKG"/usr/bin/sx "$PKG"/usr/bin/sgml2xml
+  mv "$PKG"/usr/share/man/man1/{sx,sgml2xml}.1
+
+  install -D -m644 COPYING "${PKG}"/usr/share/licenses/$name/LICENSE
+
+}

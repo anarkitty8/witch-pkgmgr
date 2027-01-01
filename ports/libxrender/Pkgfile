@@ -1,0 +1,13 @@
+name=libxrender
+version=0.9.13
+source=https://gitlab.freedesktop.org/xorg/lib/libxrender/-/archive/libXrender-$version/libxrender-libXrender-$version.tar.gz
+depends=xorgproto,libx11,xorg-util-macros,autoconf
+
+build() {
+    cd $name-libXrender-$version
+    autoreconf -fiv
+    ./configure --prefix=/usr --disable-static
+    make
+    make DESTDIR=$PKG install
+    install -Dm644 COPYING $PKG/usr/share/licenses/$name/COPYING
+}

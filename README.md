@@ -60,3 +60,4 @@ Thank you tony for bringing me to the top of the dunning krueger curve, as well 
 * perl-error
 * perl-mailtools
 * perl-timedate
+* perl-sgmls

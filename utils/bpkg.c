@@ -41,7 +41,7 @@ extern int bpkg(pkg *package){
     char *tarball = strrchr(package->source, '/') + 1;
     if(!git && !wheel){
         if(strcmp(last_n(tarball, 6), "tar.gz") == 0 ||strcmp(last_n(tarball, 6), "tar.xz") == 0|| strcmp(last_n(tarball, 6), "tar.lz") == 0 ||
-            strcmp(last_n(tarball, 7), "tar.bz2") == 0)
+            strcmp(last_n(tarball, 7), "tar.bz2") == 0 || strcmp(last_n(tarball, 4), ".tgz") == 0)
         {
             char *extract[] = {"tar", "-xvf", tarball, NULL};
             if(run(src_dir, extract) != 0) return -1;

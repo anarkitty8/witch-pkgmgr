@@ -1,0 +1,17 @@
+name=libpng
+version=1.6.59
+source=https://github.com/pnggroup/$name/archive/refs/tags/v$version.tar.gz
+depends=zlib,autoconf
+
+build() {
+    cd $name-$version
+    autoreconf -fiv
+    ./configure --prefix=/usr --disable-static
+    make
+    make DESTDIR=$PKG install
+
+    install -D -m0644 LICENSE $PKG/usr/share/licenses/$name/LICENSE
+    cd contrib/pngminus
+    make PNGLIB_SHARED="-L$PKG/usr/lib -lpng" png2pnm pnm2png
+    install -m0755 png2pnm pnm2png $PKG/usr/bin
+}
